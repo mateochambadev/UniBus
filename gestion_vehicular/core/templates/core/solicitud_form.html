@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="mb-3">
+        <a href="{% url 'docente_home' %}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+    </div>
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0">Nueva solicitud de transporte</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post">
+                        {% csrf_token %}
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">{{ form.motivo.label }}</label>
+                            {{ form.motivo }}
+                            {{ form.motivo.errors }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">{{ form.modalidad.label }}</label>
+                            {{ form.modalidad }}
+                            <div class="form-text">La cantidad directa no genera enlace. El enlace sirve para que cada persona confirme con su correo, sin crear una cuenta.</div>
+                            {{ form.modalidad.errors }}
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">{{ form.aforo.label }}</label>
+                                {{ form.aforo }}
+                                {{ form.aforo.errors }}
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">{{ form.horas_vigencia.label }}</label>
+                                {{ form.horas_vigencia }}
+                                <div class="form-text">{{ form.horas_vigencia.help_text }}</div>
+                            </div>
+                            <div class="col-md-4 mb-3 d-flex align-items-end">
+                                <div class="form-check mb-2">
+                                    {{ form.solicitante_participa }}
+                                    <label class="form-check-label" for="{{ form.solicitante_participa.id_for_label }}">Yo también viajo</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">{{ form.origen.label }}</label>
+                            {{ form.origen }}
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">{{ form.fechaInicio.label }}</label>
+                                {{ form.fechaInicio }}
+                                {{ form.fechaInicio.errors }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">{{ form.fechaFin.label }}</label>
+                                {{ form.fechaFin }}
+                                {{ form.fechaFin.errors }}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">{{ form.destino_canton.label }}</label>
+                                {{ form.destino_canton }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">{{ form.destino_parroquia.label }}</label>
+                                {{ form.destino_parroquia }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">{{ form.destino_calle_principal.label }}</label>
+                                {{ form.destino_calle_principal }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">{{ form.destino_calle_secundaria.label }}</label>
+                                {{ form.destino_calle_secundaria }}
+                            </div>
+                        </div>
+                        <p class="text-muted small">La salida debe pedirse con al menos 7 días de anticipación.</p>
+                        <button type="submit" class="btn btn-primary fw-bold">Crear solicitud</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
